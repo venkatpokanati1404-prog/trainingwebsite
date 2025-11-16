@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle CPQ Mastry - Training</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand-pink: #ffc7cf;
+      --brand-orange: #ff8a00;
+      --brand-green: #c7f5c2;
+      --text-dark: #222;
+      --text-muted: #555;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f5f7fb;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--brand-pink);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0;
+
+  /* Nice gradient text */
+  background: linear-gradient(135deg, #1f0e0e, #ffe6f2, #ffd1e6);
+  -webkit-background-clip: text;
+  color: transparent;
+
+  /* 3D layers */
+  text-shadow:
+    0px 1px 0px #371921,
+    0px 2px 0px #eaa0b4,
+    0px 3px 0px #df89a0,
+    0px 4px 0px #d3718a,
+    0px 5px 10px rgba(0, 0, 0, 0.35);
+
+  /* Small glow */
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 999px;
+      background-color: var(--brand-orange);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255,255,255,0.55);
+      transform: translateY(-1px);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      display: flex;
+      padding: 32px 24px 40px;
+      gap: 32px;
+      background-color: #ffffff;
+      flex-wrap: wrap;
+    }
+
+    .hero-left,
+    .hero-right {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-left h1 {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #e6f3ff;
+      color: #174ea6;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .hero-text {
+      margin: 12px 0 16px;
+      max-width: 520px;
+      font-size: 0.95rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 250px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid #eee;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* ========== BUTTONS (Bubble-pop hover light) ========== */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-orange);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(255,138,0,0.35);
+    }
+
+    .btn-outline {
+      background-color: #fff;
+      border: 1px solid #ddd;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 14px rgba(255,138,0,0.5);
+    }
+
+    .btn-outline:hover {
+      background-color: #fafafa;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    /* ========== CURRICULUM SECTION ========== */
+    #curriculumSection {
+      display: none;
+      padding: 26px 24px;
+      background: linear-gradient(135deg, #fff9e5, #ffefd7);
+      border-top: 2px solid #ffd18d;
+    }
+
+    .curriculum-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .topic-box {
+      background: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border-left: 5px solid var(--brand-orange);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    .topic-box h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .topic-box p {
+      font-size: 0.88rem;
+      color: #444;
+    }
+
+    /* ========== MID SECTION (FORM + FEES) ========== */
+    .mid-section {
+      display: flex;
+      gap: 20px;
+      padding: 26px 24px;
+      background-color: var(--brand-green);
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-card,
+    .fees-card {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    /* Contact card full form */
+    .small-text {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .phone {
+      margin: 8px 0 12px;
+      font-weight: 600;
+    }
+
+    #contactForm label {
+      display: block;
+      font-size: 0.83rem;
+      margin-bottom: 8px;
+    }
+
+    #contactForm input,
+    #contactForm select,
+    #contactForm textarea {
+      width: 100%;
+      padding: 7px 9px;
+      margin-top: 3px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 0.83rem;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Course Fee card – fill space */
+    .fees-card {
+      background: linear-gradient(135deg, #ffe8c7, #ffd2b0);
+      border: 1px solid rgba(255, 138, 0, 0.3);
+      position: relative;
+      padding-bottom: 70px;
+    }
+
+    .fees-card h3 {
+      color: #4a2b00;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .fees-boxes {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fee-box {
+      flex: 1;
+      min-width: 150px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255, 138, 0, 0.2);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .fee-box p {
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .fee-box h4 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e26a00;
+    }
+
+    .fee-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .fee-includes {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #5a3a08;
+    }
+
+    .fee-includes ul {
+      margin-top: 4px;
+      padding-left: 16px;
+    }
+
+    .fee-includes li {
+      margin-bottom: 2px;
+    }
+
+    /* Limited Offer strip uses bottom space */
+    .offer-tag {
+      width: 100%;
+      background: #4c291d;
+      color: #fff;
+      text-align: center;
+      font-weight: 700;
+      padding: 8px 0;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      font-size: 0.9rem;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+    }
+
+    /* ========== FEATURES + INTERVIEW ========== */
+    .features-section {
+      padding: 26px 24px 40px;
+      background-color: #f5f7fb;
+    }
+
+    .features-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-outline {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #ff8a8a;
+      color: #d02121;
+      background-color: #fff0f0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-item {
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    #interview {
+      margin-top: 18px;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: #fffbe9;
+      border: 1px solid #ffecb3;
+      font-size: 0.9rem;
+    }
+
+    #interview h3 {
+      margin-bottom: 6px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      text-align: center;
+      padding: 12px 8px 18px;
+      font-size: 0.78rem;
+      color: #666;
+      background-color: #ffffff;
+    }
+
+    /* ========== TOAST (small message) ========== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(120%);
+      background-color: #222;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0%);
+      opacity: 1;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-logo">Oracle CPQ Mastry</div>
+    <nav class="nav-links">
+      <a href="#hero" class="nav-link" data-nav="home">Home</a>
+      <a href="#curriculumSection" class="nav-link" data-nav="curriculum">Curriculum</a>
+      <a href="#fees" class="nav-link" data-nav="fees">CourseFee</a>
+      <a href="#interview" class="nav-link" data-nav="interview">InterviewSupport</a>
+      <a href="#contact" class="nav-link" data-nav="contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-left">
+      <h1>Oracle CPQ Training Online and Certification Course</h1>
+
+      <div class="hero-badges">
+        <span class="badge">12 Lessons</span>
+        <span class="badge">15 Hours</span>
+      </div>
+
+      <p class="hero-text">
+        Hands-on Oracle CPQ training with real-time scenarios in Configuration, Commerce, Document Designer,
+        Integrations, REST APIs, Migrations and Workflow.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openForm()">Enroll Now — ₹12,500</button>
+        <button class="btn btn-outline" onclick="callNow()">Request Call</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img
+        src="https://lms.mytectra.com/pluginfile.php/42/course/overviewfiles/Oracle%20CPQ.jpg"
+        alt="Oracle CPQ Training"
+        class="hero-img"
+      />
+    </div>
+  </section>
+
+  <!-- CURRICULUM SECTION -->
+  <section id="curriculumSection">
+    <h2 class="curriculum-title">📘 Oracle CPQ Training Curriculum</h2>
+
+    <div class="topic-box">
+      <h4>1️⃣ Introduction to Oracle CPQ</h4>
+      <p>Overview, environment access, navigation, basic objects.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>2️⃣ Configuration</h4>
+      <p>Attributes, Actions, Rules, Arrays, BOM concepts, configuration UI setup.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>3️⃣ Commerce</h4>
+      <p>Commerce attributes, actions, rules, library functions, JET layout basics.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>4️⃣ Document Designer</h4>
+      <p>Templates, snippets, XSL basics, PDF outputs, common use cases.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>5️⃣ Integrations</h4>
+      <p>CRM &amp; ERP integration flow, connectors, external calls.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>6️⃣ REST APIs</h4>
+      <p>Authentication, request/response, assets APIs, postman usage.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>7️⃣ Migrations</h4>
+      <p>Snapshots, deployment steps, lower to higher environment promotion.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>8️⃣ Data Tables</h4>
+      <p>Table design, import/export, lookups from config/commerce.</p>
+    </div>
+
+    <div class="topic-box">
+      <h4>9️⃣ Workflow (Steps)</h4>
+      <p>Workflow steps, approvals, actions & process design.</p>
+    </div>
+  </section>
+
+  <!-- MID SECTION: CONTACT + COURSE FEE -->
+  <section class="mid-section">
+    <!-- CONTACT -->
+    <div id="contact" class="card contact-card">
+      <h3>Talk To Us</h3>
+      <p class="small-text">We are happy to help you</p>
+      <p class="phone">📞 +91 9063466341</p>
+
+      <form id="contactForm">
+        <label>Name*
+          <input type="text" required />
+        </label>
+        <label>Email*
+          <input type="email" required />
+        </label>
+        <label>Phone Number*
+          <input type="tel" required />
+        </label>
+        <label>Country
+          <select>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Comments*
+          <textarea rows="3" required></textarea>
+        </label>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="button" class="btn btn-outline" onclick="openForm()">Open Google Form</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- COURSE FEES -->
+    <div id="fees" class="card fees-card">
+      <h3>Course Fees</h3>
+
+      <div class="fees-boxes">
+        <div class="fee-box">
+          <p>Full Course</p>
+          <h4>₹12,500</h4>
+          <button class="btn btn-primary" onclick="openForm()">Enroll Full Course</button>
+        </div>
+
+        <div class="fee-box">
+          <p>Fast-Track</p>
+          <h4>₹7,000</h4>
+          <button class="btn btn-primary" onclick="openForm()">Enroll Fast-Track</button>
+        </div>
+      </div>
+
+      <div class="fee-includes">
+        <strong>Includes:</strong>
+        <ul>
+          <li>Live online classes</li>
+          <li>Resume tips</li>
+          <li>Doubt clarification support</li>
+        </ul>
+      </div>
+
+      <div class="offer-tag">🎉 Limited Offer Only — Few Seats Left!</div>
+    </div>
+  </section>
+
+  <!-- FEATURES + INTERVIEW -->
+  <section class="features-section">
+    <div class="card">
+      <div class="features-header">
+        <h2>Course Features</h2>
+        <span class="badge-outline">🔒 100% Money back guarantee</span>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">📚</div>
+          <p>Real-time Use Cases</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🕒</div>
+          <p>Flexible Schedules</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎧</div>
+          <p>24/7 Lifetime Support</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👨‍🏫</div>
+          <p>1-on-1 doubt clearing</p>
+        </div>
+      </div>
+
+      <div id="interview">
+        <h3>Interview Support</h3>
+        <p>
+          Interview support is offered as an add-on service and is not part of the core training. Charges apply separately based on experience level, starting from ₹5,000.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 Oracle CPQ Mastry. All rights reserved.
+  </footer>
+
+  <!-- Toast (for form submit msg) -->
+  <div id="toast" class="toast">Form submitted! We will contact you soon.</div>
+
+  <script>
+    const ENROLL_FORM_URL =
+      "https://docs.google.com/forms/d/e/1FAIpQLSe62C6eqAQEc14CxRGmdsYH4Z9RiHZ8qrbpqm_ege9pQGaYKg/viewform?usp=publish-editor";
+    const CALL_NUMBER = "tel:+919063466341";
+
+    function openForm() {
+      window.open(ENROLL_FORM_URL, "_blank");
+    }
+
+    function callNow() {
+      window.location.href = CALL_NUMBER;
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll(".nav-link").forEach(link => {
+      link.addEventListener("click", e => {
+        const target = link.getAttribute("href");
+        if (target.startsWith("#")) {
+          e.preventDefault();
+          const sec = document.querySelector(target);
+          if (sec) {
+            // Show curriculum section if needed
+            if (target === "#curriculumSection") {
+              document.getElementById("curriculumSection").style.display = "block";
+            }
+            sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
+    // Contact form toast
+    const contactForm = document.getElementById("contactForm");
+    const toast = document.getElementById("toast");
+    let toastTimeout;
+
+    contactForm.addEventListener("submit", e => {
+      e.preventDefault();
+      if (toast) {
+        toast.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
